@@ -1,0 +1,92 @@
+{
+ "version": 2,
+ "updated": "2026-12-30",
+ "note": "كل عنصر: src = مسار الفيديو جوه الريبو، poster = صورة الغلاف، dur = الثواني، batch = الدفعة.",
+ "categories": [
+  {
+   "id": "numbers",
+   "name": "أرقام",
+   "emoji": "🔢",
+   "bg": "#E3F3FB",
+   "fg": "#1B6E8C"
+  },
+  {
+   "id": "letters",
+   "name": "حروف",
+   "emoji": "🔤",
+   "bg": "#FDECE0",
+   "fg": "#B4592B"
+  },
+  {
+   "id": "colors",
+   "name": "ألوان وأشكال",
+   "emoji": "🎨",
+   "bg": "#E6F5EC",
+   "fg": "#2C7A54"
+  },
+  {
+   "id": "animals",
+   "name": "حيوانات",
+   "emoji": "🐾",
+   "bg": "#FCF4DA",
+   "fg": "#8A6A12"
+  },
+  {
+   "id": "body",
+   "name": "جسمي",
+   "emoji": "🖐️",
+   "bg": "#FCE8EC",
+   "fg": "#A63A55"
+  },
+  {
+   "id": "english",
+   "name": "إنجليزي",
+   "emoji": "🅰️",
+   "bg": "#EFEAFB",
+   "fg": "#4B3C8C"
+  },
+  {
+   "id": "islamic",
+   "name": "إسلامي",
+   "emoji": "🕌",
+   "bg": "#E0F2F1",
+   "fg": "#1F6F68"
+  },
+  {
+   "id": "quran",
+   "name": "قرآن",
+   "emoji": "📖",
+   "bg": "#F5EEE3",
+   "fg": "#6B5636"
+  },
+  {
+   "id": "calm",
+   "name": "هدوء",
+   "emoji": "🌙",
+   "bg": "#E8EEF7",
+   "fg": "#2C4A78"
+  }
+ ],
+ "items": [
+  {
+   "id": "c1",
+   "cat": "colors",
+   "title": "نلعب بالألوان",
+   "src": "colors.mp4",
+   "poster": "colors.jpg",
+   "dur": 30,
+   "age": 2,
+   "batch": 1
+  },
+  {
+   "id": "s1",
+   "cat": "colors",
+   "title": "نلعب بالأشكال",
+   "src": "shapes.mp4",
+   "poster": "shapes.jpg",
+   "dur": 25,
+   "age": 2,
+   "batch": 1
+  }
+ ]
+}
