@@ -1,0 +1,472 @@
+{
+ "version": 1,
+ "updated": "2026-12-30",
+ "note": "كل عنصر: yt = كود فيديو يوتيوب. عشان تضيف محتوى جديد: ضيف عنصر جديد هنا وارفع الملف.",
+ "categories": [
+  {
+   "id": "numbers",
+   "name": "أرقام",
+   "emoji": "🔢",
+   "bg": "#E3F3FB",
+   "fg": "#1B6E8C"
+  },
+  {
+   "id": "letters",
+   "name": "حروف",
+   "emoji": "🔤",
+   "bg": "#FDECE0",
+   "fg": "#B4592B"
+  },
+  {
+   "id": "colors",
+   "name": "ألوان وأشكال",
+   "emoji": "🎨",
+   "bg": "#E6F5EC",
+   "fg": "#2C7A54"
+  },
+  {
+   "id": "animals",
+   "name": "حيوانات",
+   "emoji": "🐾",
+   "bg": "#FCF4DA",
+   "fg": "#8A6A12"
+  },
+  {
+   "id": "body",
+   "name": "جسمي",
+   "emoji": "🖐️",
+   "bg": "#FCE8EC",
+   "fg": "#A63A55"
+  },
+  {
+   "id": "english",
+   "name": "إنجليزي",
+   "emoji": "🅰️",
+   "bg": "#EFEAFB",
+   "fg": "#4B3C8C"
+  },
+  {
+   "id": "islamic",
+   "name": "إسلامي",
+   "emoji": "🕌",
+   "bg": "#E0F2F1",
+   "fg": "#1F6F68"
+  },
+  {
+   "id": "quran",
+   "name": "قرآن",
+   "emoji": "📖",
+   "bg": "#F5EEE3",
+   "fg": "#6B5636"
+  },
+  {
+   "id": "calm",
+   "name": "هدوء",
+   "emoji": "🌙",
+   "bg": "#E8EEF7",
+   "fg": "#2C4A78"
+  }
+ ],
+ "items": [
+  {
+   "id": "n1",
+   "cat": "numbers",
+   "title": "واحد اتنين تلاتة — أنشودة الأرقام بدون موسيقى",
+   "yt": "gr3XKopIsVA",
+   "dur": 404,
+   "age": 2,
+   "level": 1,
+   "batch": 1
+  },
+  {
+   "id": "n2",
+   "cat": "numbers",
+   "title": "الأرقام من ١ إلى ١٠",
+   "yt": "NezLpsU_fTw",
+   "dur": 98,
+   "age": 2,
+   "level": 1,
+   "batch": 1
+  },
+  {
+   "id": "n3",
+   "cat": "numbers",
+   "title": "عدّ الحيوانات من ١ إلى ١٠",
+   "yt": "yHYI7apORwY",
+   "dur": 176,
+   "age": 2,
+   "level": 1,
+   "batch": 1
+  },
+  {
+   "id": "n4",
+   "cat": "numbers",
+   "title": "الأرقام من ١ إلى ٢٠",
+   "yt": "2xgyEC9WCA4",
+   "dur": 245,
+   "age": 3,
+   "level": 2,
+   "batch": 2
+  },
+  {
+   "id": "l1",
+   "cat": "letters",
+   "title": "ألف أرنب — أنشودة الحروف بدون موسيقى",
+   "yt": "kShYRVEETiY",
+   "dur": 147,
+   "age": 2,
+   "level": 1,
+   "batch": 1
+  },
+  {
+   "id": "l2",
+   "cat": "letters",
+   "title": "أنشودة الحروف العربية",
+   "yt": "OcNaG6V18CA",
+   "dur": 162,
+   "age": 2,
+   "level": 1,
+   "batch": 1
+  },
+  {
+   "id": "l3",
+   "cat": "letters",
+   "title": "حرف الألف — ألف أرنب",
+   "yt": "aFTRBS4fjDM",
+   "dur": 189,
+   "age": 3,
+   "level": 2,
+   "batch": 2
+  },
+  {
+   "id": "l4",
+   "cat": "letters",
+   "title": "حرف التاء — تاء تمساح",
+   "yt": "oSeMJhEAbDI",
+   "dur": 189,
+   "age": 3,
+   "level": 2,
+   "batch": 2
+  },
+  {
+   "id": "l5",
+   "cat": "letters",
+   "title": "أ ب ت القرآن",
+   "yt": "hPr1rzLwD7Y",
+   "dur": 346,
+   "age": 3,
+   "level": 2,
+   "batch": 2
+  },
+  {
+   "id": "c1",
+   "cat": "colors",
+   "title": "أغنية الألوان بدون موسيقى",
+   "yt": "-ChmnC5_paQ",
+   "dur": 207,
+   "age": 2,
+   "level": 1,
+   "batch": 1
+  },
+  {
+   "id": "c2",
+   "cat": "colors",
+   "title": "الألوان — أحمر أخضر أزرق",
+   "yt": "8_4_F8EunRI",
+   "dur": 155,
+   "age": 2,
+   "level": 1,
+   "batch": 1
+  },
+  {
+   "id": "c3",
+   "cat": "colors",
+   "title": "تعليم الألوان مع زكريا",
+   "yt": "VAX9S8F8ao4",
+   "dur": 319,
+   "age": 3,
+   "level": 2,
+   "batch": 2
+  },
+  {
+   "id": "c4",
+   "cat": "colors",
+   "title": "نشيد الألوان — أناشيد الروضة",
+   "yt": "W7FOSkWlMJ4",
+   "dur": 445,
+   "age": 3,
+   "level": 2,
+   "batch": 2
+  },
+  {
+   "id": "c5",
+   "cat": "colors",
+   "title": "الأشكال — دائرة مربع مثلث",
+   "yt": "RXs_lCpaACg",
+   "dur": 108,
+   "age": 2,
+   "level": 1,
+   "batch": 1
+  },
+  {
+   "id": "c6",
+   "cat": "colors",
+   "title": "تعليم الأشكال",
+   "yt": "X5e26QxffEA",
+   "dur": 238,
+   "age": 3,
+   "level": 2,
+   "batch": 2
+  },
+  {
+   "id": "a1",
+   "cat": "animals",
+   "title": "أنشودة أصوات الحيوانات — القط زيكو",
+   "yt": "5DoA647sOtY",
+   "dur": 221,
+   "age": 2,
+   "level": 1,
+   "batch": 1
+  },
+  {
+   "id": "a2",
+   "cat": "animals",
+   "title": "أصوات الحيوانات مع زكريا",
+   "yt": "I3YnXSeUAto",
+   "dur": 356,
+   "age": 3,
+   "level": 2,
+   "batch": 2
+  },
+  {
+   "id": "a3",
+   "cat": "animals",
+   "title": "حيوانات المزرعة",
+   "yt": "d-AcSjaM-dU",
+   "dur": 338,
+   "age": 3,
+   "level": 2,
+   "batch": 2
+  },
+  {
+   "id": "a4",
+   "cat": "animals",
+   "title": "أصوات الحيوانات — تعلم مع نور",
+   "yt": "Q3H-RUx3Ks4",
+   "dur": 284,
+   "age": 3,
+   "level": 2,
+   "batch": 2
+  },
+  {
+   "id": "b1",
+   "cat": "body",
+   "title": "أعضاء الجسم — الجزء الأول",
+   "yt": "KTRDQKTeXHk",
+   "dur": 226,
+   "age": 3,
+   "level": 2,
+   "batch": 2
+  },
+  {
+   "id": "b2",
+   "cat": "body",
+   "title": "أنشودة الحواس الخمس",
+   "yt": "aNpYAjqgjJs",
+   "dur": 108,
+   "age": 2,
+   "level": 1,
+   "batch": 1
+  },
+  {
+   "id": "e1",
+   "cat": "english",
+   "title": "ABC Song — قصيرة",
+   "yt": "5XEN4vtH4Ic",
+   "dur": 63,
+   "age": 2,
+   "level": 1,
+   "batch": 1
+  },
+  {
+   "id": "e2",
+   "cat": "english",
+   "title": "The Alphabet Song",
+   "yt": "vD98OvvDNEs",
+   "dur": 185,
+   "age": 2,
+   "level": 1,
+   "batch": 1
+  },
+  {
+   "id": "e3",
+   "cat": "english",
+   "title": "Colors chant",
+   "yt": "qhOTU8_1Af4",
+   "dur": 178,
+   "age": 2,
+   "level": 1,
+   "batch": 1
+  },
+  {
+   "id": "e4",
+   "cat": "english",
+   "title": "This Is My Face",
+   "yt": "8ChQVaEAKsk",
+   "dur": 130,
+   "age": 2,
+   "level": 1,
+   "batch": 1
+  },
+  {
+   "id": "e5",
+   "cat": "english",
+   "title": "Shapes song",
+   "yt": "OEbRDtCAFdU",
+   "dur": 228,
+   "age": 3,
+   "level": 2,
+   "batch": 2
+  },
+  {
+   "id": "e6",
+   "cat": "english",
+   "title": "Numbers 1 to 20 in English",
+   "yt": "6QJ0NWz512g",
+   "dur": 130,
+   "age": 3,
+   "level": 2,
+   "batch": 2
+  },
+  {
+   "id": "e7",
+   "cat": "english",
+   "title": "أغنية الأشكال بالإنجليزية",
+   "yt": "fJ24KWGZAQo",
+   "dur": 149,
+   "age": 3,
+   "level": 2,
+   "batch": 2
+  },
+  {
+   "id": "i1",
+   "cat": "islamic",
+   "title": "بسم الله حياتي",
+   "yt": "O1A2aS6VFsw",
+   "dur": 157,
+   "age": 2,
+   "level": 1,
+   "batch": 1
+  },
+  {
+   "id": "i2",
+   "cat": "islamic",
+   "title": "الحمد لله",
+   "yt": "WHH0bTjf8MQ",
+   "dur": 166,
+   "age": 2,
+   "level": 1,
+   "batch": 1
+  },
+  {
+   "id": "i3",
+   "cat": "islamic",
+   "title": "محمد نبينا ﷺ",
+   "yt": "a7dMWTz_2p8",
+   "dur": 133,
+   "age": 2,
+   "level": 1,
+   "batch": 1
+  },
+  {
+   "id": "i4",
+   "cat": "islamic",
+   "title": "آداب الطعام",
+   "yt": "N3H5aQ9QcZ4",
+   "dur": 117,
+   "age": 2,
+   "level": 1,
+   "batch": 1
+  },
+  {
+   "id": "i5",
+   "cat": "islamic",
+   "title": "الوضوء خطوة بخطوة",
+   "yt": "y3Hd5srW_ak",
+   "dur": 147,
+   "age": 3,
+   "level": 2,
+   "batch": 2
+  },
+  {
+   "id": "i6",
+   "cat": "islamic",
+   "title": "آداب القرآن",
+   "yt": "uijPfNPZUO4",
+   "dur": 276,
+   "age": 3,
+   "level": 2,
+   "batch": 2
+  },
+  {
+   "id": "i7",
+   "cat": "islamic",
+   "title": "الحيوانات في القرآن",
+   "yt": "XUX9JnprJzk",
+   "dur": 267,
+   "age": 3,
+   "level": 2,
+   "batch": 2
+  },
+  {
+   "id": "q1",
+   "cat": "quran",
+   "title": "سورة الفاتحة — تعلم مع مريم",
+   "yt": "6o5yekrnilY",
+   "dur": 103,
+   "age": 2,
+   "level": 1,
+   "batch": 1
+  },
+  {
+   "id": "q2",
+   "cat": "quran",
+   "title": "سورة الفاتحة كلمة بكلمة",
+   "yt": "l-RAAhY863Y",
+   "dur": 425,
+   "age": 3,
+   "level": 2,
+   "batch": 2
+  },
+  {
+   "id": "q3",
+   "cat": "quran",
+   "title": "الإخلاص والفلق والناس",
+   "yt": "euJzSrL1IjI",
+   "dur": 626,
+   "age": 3,
+   "level": 2,
+   "batch": 2
+  },
+  {
+   "id": "m1",
+   "cat": "calm",
+   "title": "يرعاك الرحمن — أنشودة هادئة",
+   "yt": "WkaQfFrXzMA",
+   "dur": 301,
+   "age": 2,
+   "level": 1,
+   "batch": 1
+  },
+  {
+   "id": "m2",
+   "cat": "calm",
+   "title": "يلا تنام — بدون موسيقى",
+   "yt": "UHVcRjfufic",
+   "dur": 748,
+   "age": 3,
+   "level": 2,
+   "batch": 2
+  }
+ ]
+}
