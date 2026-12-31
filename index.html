@@ -38,6 +38,8 @@ input{font-family:inherit;}
 .iconbtn{width:48px; height:48px; border-radius:16px; display:flex; align-items:center; justify-content:center;
   font-size:20px; background:#fff; box-shadow:0 2px 0 var(--line); color:var(--navy);}
 .iconbtn:active{transform:translateY(1px);}
+.exitbtn{font-size:13px; font-weight:700; color:var(--ink2); padding:10px 14px; border-radius:12px; background:#F7F1E9;}
+.exitbtn:active{transform:translateY(1px);}
 
 .tiles{display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:8px 16px 28px;}
 .tile{border-radius:var(--radius); padding:16px; min-height:clamp(120px,19vh,176px); text-align:start; display:flex; flex-direction:column;
@@ -159,7 +161,7 @@ input{font-family:inherit;}
 var LS='yaqeen.v2';
 var DEF={settings:{sessionMin:15,dailyMin:20,pin:'7391',batch:1,lock:true},watch:{}};
 var ST=null, DATA=null, view={name:'home',cat:null,item:null};
-var sessionSpent=0, tickId=null, playing=false, pinBuf='', pinAfter=null, endedShown=false;
+var sessionSpent=0, extraSec=0, tickId=null, playing=false, pinBuf='', pinAfter=null, endedShown=false;
 var MAXB=1, MINE=[], DB=null, objURL=null, addDraft=null, moveId=null, NOTICE='';
 
 /* ---------- storage ---------- */
@@ -238,7 +240,8 @@ function render(){
 
 function renderHome(){
   if(!DATA) return;
-  var html='<div class="top" id="topbar"><div class="brand" id="brand">يقين<small>مكتبتها الصغيرة</small></div><div class="spacer"></div></div>';
+  var html='<div class="top" id="topbar"><div class="brand" id="brand">يقين<small>مكتبتها الصغيرة</small></div><div class="spacer"></div>'
+    +'<button class="exitbtn" data-exit="1">خروج</button></div>';
   if(NOTICE){ html+='<div class="warn" style="margin:0 16px 8px" id="notice">'+esc(NOTICE)+'</div>'; }
   html+='<div class="tiles">';
   DATA.categories.forEach(function(c){
@@ -335,13 +338,12 @@ function showEnded(){
 }
 
 function renderRest(){
-  var daily=(ST.settings.dailyMin*60<=todaySec());
-  var t=daily?'خلص وقت النهارده':'خلصت الجلسة';
-  var sub=daily?'نلعب بكرة تاني إن شاء الله':'استنى شوية… أو نادي بابا أو ماما';
+  var over=(ST.settings.dailyMin*60<=todaySec());
   app.innerHTML='<div class="rest">'
     +'<div class="moon" id="moon">'+SVG.calm+'</div>'
-    +'<h2>'+t+'</h2>'
-    +'<p>'+sub+'</p>'
+    +'<h2>خلصت الجلسة</h2>'
+    +'<p>استنى شوية… أو نادي بابا أو ماما</p>'
+    +(over?'<p style="font-size:14px;color:#8A2E1C;font-weight:700">وقت النهارده عدّى الحد — تذكير بس</p>':'')
     +'<div class="foot" style="padding:6px 0 0">للبابا وماما: اضغط مطولًا على الدايرة فوق</div>'
     +'</div>';
   holdToParent(document.getElementById('moon'));
@@ -356,7 +358,6 @@ function renderPin(){
     html+='<button data-key="'+k+'">'+k+'</button>';
   });
   html+='</div>';
-  if(ST.settings.pin==='7391') html+='<div class="hint">الكود الافتراضي ٧٣٩١ — غيّره من الإعدادات</div>';
   html+='<button class="btn alt" data-cancel="1">رجوع</button>';
   html+='</div></div>';
   app.innerHTML=html;
@@ -376,6 +377,7 @@ function renderParent(){
     days.push({s:s, lbl:ar(d.getDate())});
   }
   var total=days.reduce(function(a,b){return a+b.s;},0);
+  var overDaily=(ST.settings.dailyMin*60<=todaySec());
   var html='<div class="screen">';
   html+='<div class="top" style="padding:0 0 10px"><h2 style="margin:0;font-size:22px;font-weight:800">إعدادات البيت</h2><div class="spacer"></div>'
     +'<button class="iconbtn" data-home="1" aria-label="تم">✓</button></div>';
@@ -383,12 +385,16 @@ function renderParent(){
   html+='<div class="card"><h3>وقت المشاهدة</h3>'
     +'<div class="row"><span class="k">النهارده</span><span class="v">'+mins(todaySec())+' دقيقة</span></div>'
     +'<div class="row"><span class="k">آخر ٧ أيام</span><span class="v">'+mins(total)+' دقيقة</span></div>'
+    +(overDaily?'<div class="warn">عدّيتوا الحد اليومي ('+ar(ST.settings.dailyMin)+' د) — ده تذكير بس، التطبيق مش بيمنع.</div>':'')
     +'<div class="chart">';
   days.forEach(function(d){
     var h=max>0?Math.round(d.s/max*84):0;
     html+='<div class="bar"><div class="fill'+(d.s?'':' zero')+'" style="height:'+(d.s?Math.max(8,h):5)+'px"></div><div class="lbl">'+d.lbl+'</div></div>';
   });
-  html+='</div></div>';
+  html+='</div>';
+  html+='<button class="btn" data-more="1" style="background:#3FA9D9">٥ دقايق كمان</button>';
+  if(extraSec>0) html+='<div class="hint" style="padding:8px 0 0;text-align:start">اتزادت '+ar(Math.round(extraSec/60))+' دقيقة للجلسة دي — كل ضغطة ٥ دقايق.</div>';
+  html+='</div>';
 
   html+='<div class="card" id="libcard"><h3>المكتبة</h3>'
     +'<div class="row"><span class="k">فيديوهات من موبايلك</span><span class="v">'+ar(MINE.length)+'</span></div>'
@@ -424,14 +430,16 @@ function renderParent(){
   html+='<div class="card"><h3>قفل الشاشة</h3>'
     +'<div class="row"><span class="k">يمنع الخروج والتغيير أثناء الجلسة</span><span class="v">'+(ST.settings.lock?'مقفول':'مفتوح')+'</span></div>'
     +'<button class="btn alt" data-lock="1">'+(ST.settings.lock?'افتح القفل':'اقفل الشاشة')+'</button>'
-    +'<div class="hint" style="padding:8px 0 4px;text-align:start">المقفول: زرار الرجوع مش بيخرج من التطبيق، والإعدادات مش بتتفتح غير بالكود، والفيديو بيفتح ملء الشاشة.</div></div>';
+    +'<div class="hint" style="padding:8px 0 4px;text-align:start">المقفول: الفيديو بيفتح ملء الشاشة. زرار الرجوع مش بيخرج من التطبيق — الخروج بالكود بس.</div></div>';
 
   html+='<div class="card"><h3>الكود</h3>'
+    +'<div class="row"><span class="k">الكود الحالي</span><span class="v" dir="ltr" style="letter-spacing:4px;font-size:21px">'+esc(ST.settings.pin)+'</span></div>'
+    +'<div class="hint" style="text-align:start;padding:2px 0 6px">الكود بيفتح الإعدادات، والخروج من التطبيق بكده برضه.</div>'
     +'<button class="btn alt" data-changepin="1">تغيير الكود</button>'
     +'<button class="btn alt" data-resetday="1">تصفير وقت النهارده</button>'
     +'</div>';
 
-  html+='<button class="btn red" data-exit="1">قفل وخروج</button>';
+  html+='<button class="btn red" data-exitnow="1">قفل وخروج</button>';
   html+='<div class="foot">مكتبة مختارة بالإيد — مفيش توصيات ولا بحث.<br>'+esc((DATA.updated||''))+'</div>';
   html+='</div>';
   app.innerHTML=html;
@@ -524,10 +532,11 @@ function startTick(){
     ST.watch[k]=(ST.watch[k]||0)+1;
     sessionSpent++;
     if(sessionSpent%5===0) save();
-    if(ST.settings.sessionMin*60<=sessionSpent || ST.settings.dailyMin*60<=todaySec()){ goRest(); }
+    if(ST.settings.sessionMin*60+extraSec<=sessionSpent){ goRest(); }
   },1000);
 }
 function stopTick(){ if(tickId){ clearInterval(tickId); tickId=null; } }
+function doExit(){ save(); sessionSpent=0; extraSec=0; releaseURL(); view={name:'home',cat:null,item:null}; render(); try{ window.close(); }catch(e){} }
 function goRest(){ save(); playing=false; stopTick(); releaseURL(); view={name:'rest',cat:null,item:null}; render(); }
 
 /* ---------- parent gate ---------- */
@@ -545,13 +554,13 @@ function openPin(after){ pinAfter=after; view={name:'pin',cat:null,item:null}; r
 
 /* ---------- events ---------- */
 app.addEventListener('click',function(e){
-  var el=e.target.closest?e.target.closest('[data-resume],[data-cat],[data-item],[data-home],[data-back],[data-key],[data-cancel],[data-pp],[data-replay],[data-set],[data-lock],[data-changepin],[data-resetday],[data-exit],[data-add],[data-del],[data-pickcat],[data-save],[data-canceladd],[data-rmfile],[data-move],[data-setcat]'):null;
+  var el=e.target.closest?e.target.closest('[data-resume],[data-cat],[data-item],[data-home],[data-back],[data-key],[data-cancel],[data-pp],[data-replay],[data-set],[data-lock],[data-changepin],[data-resetday],[data-exit],[data-exitnow],[data-more],[data-add],[data-del],[data-pickcat],[data-save],[data-canceladd],[data-rmfile],[data-move],[data-setcat]'):null;
   if(!el) return;
   var d=el.dataset;
 
   if(d.cat){ NOTICE=''; releaseURL(); view={name:'cat',cat:d.cat,item:null}; render(); return; }
   if(d.item){ releaseURL(); view={name:'player',cat:view.cat,item:itemById(d.item)}; render(); return; }
-  if(d.home){ releaseURL(); sessionSpent=0; view={name:'home',cat:null,item:null}; render(); return; }
+  if(d.home){ releaseURL(); sessionSpent=0; extraSec=0; view={name:'home',cat:null,item:null}; render(); return; }
   if(d.back){ releaseURL(); view={name:'cat',cat:view.cat,item:null}; render(); return; }
   if(d.replay){
     var v=document.getElementById('v');
@@ -594,7 +603,9 @@ app.addEventListener('click',function(e){
     return;
   }
   if(d.resetday){ ST.watch[dayKey()]=0; sessionSpent=0; save(); renderParent(); return; }
-  if(d.exit){ save(); sessionSpent=0; releaseURL(); view={name:'home',cat:null,item:null}; render(); try{ window.close(); }catch(e){} return; }
+  if(d.exit){ openPin('exit'); return; }
+  if(d.exitnow){ doExit(); return; }
+  if(d.more){ extraSec+=300; renderParent(); return; }
 
   if(d.add){ addDraft={file:null}; view={name:'add',cat:null,item:null}; render(); return; }
   if(d.pickcat){ if(addDraft){ addDraft.cat=d.pickcat; renderAdd(); } return; }
@@ -705,7 +716,8 @@ function hydrate(){
 function checkPin(){
   if(pinBuf===ST.settings.pin){
     pinBuf='';
-    if(pinAfter==='parent'){ sessionSpent=0; view={name:'parent',cat:null,item:null}; render(); }
+    if(pinAfter==='parent'){ sessionSpent=0; extraSec=0; view={name:'parent',cat:null,item:null}; render(); }
+    else if(pinAfter==='exit'){ doExit(); }
     else { view={name:'home',cat:null,item:null}; render(); }
   } else {
     pinBuf='';
@@ -717,7 +729,7 @@ function checkPin(){
 
 window.addEventListener('popstate',function(){
   if(view.name!=='home'){ history.pushState({v:1},''); releaseURL(); view={name:'home',cat:null,item:null}; render(); return; }
-  if(ST && ST.settings.lock){ history.pushState({v:1},''); }
+  history.pushState({v:1},'');
 });
 document.addEventListener('visibilitychange',function(){ save(); });
 
