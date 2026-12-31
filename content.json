@@ -1,7 +1,7 @@
 {
- "version": 4,
- "updated": "2026-12-30",
- "note": "categories = الأقسام. items = فيديوهات العيّنة المدمجة (من إنتاجنا). فيديوهات رحيم بتتخزن على الموبايل من شاشة الأب.",
+ "version": 5,
+ "updated": "2026-12-31",
+ "note": "categories = الأقسام. items = فيديوهات عيّنة من إنتاجنا + فيديوهات يوتيوب مضمّنة (yt). فيديوهات رحيم بتتخزن على الموبايل من شاشة الأب.",
  "categories": [
   {
    "id": "new",
@@ -134,6 +134,206 @@
    "dur": 33,
    "age": 2,
    "batch": 1
+  },
+  {
+   "id": "yt-gr3XKopIsVA",
+   "cat": "numbers",
+   "title": "أنشودة الأرقام ١ إلى ١٠ بدون إيقاع — تعلم مع زكريا",
+   "dur": 404,
+   "poster": "https://i.ytimg.com/vi/gr3XKopIsVA/hqdefault.jpg",
+   "yt": "gr3XKopIsVA",
+   "batch": 2,
+   "fresh": true
+  },
+  {
+   "id": "yt-yHYI7apORwY",
+   "cat": "numbers",
+   "title": "أنشودة الأرقام مع عد الحيوانات — تعلم مع زكريا",
+   "dur": 175,
+   "poster": "https://i.ytimg.com/vi/yHYI7apORwY/hqdefault.jpg",
+   "yt": "yHYI7apORwY",
+   "batch": 2,
+   "fresh": true
+  },
+  {
+   "id": "yt-2Au1BxQLPVE",
+   "cat": "letters",
+   "title": "أنشودة الحروف ٢ — ألف أرنب يجري يلعب (طم طم)",
+   "dur": 270,
+   "poster": "https://i.ytimg.com/vi/2Au1BxQLPVE/hqdefault.jpg",
+   "yt": "2Au1BxQLPVE",
+   "batch": 2,
+   "fresh": true
+  },
+  {
+   "id": "yt-5yO433hdR2M",
+   "cat": "letters",
+   "title": "أنشودة الحروف ٣ — قناة أسرتنا",
+   "dur": 269,
+   "poster": "https://i.ytimg.com/vi/5yO433hdR2M/hqdefault.jpg",
+   "yt": "5yO433hdR2M",
+   "batch": 2,
+   "fresh": true
+  },
+  {
+   "id": "yt-dayOskI9aZ0",
+   "cat": "colors",
+   "title": "الألوان — آدم ومشمش",
+   "dur": 218,
+   "poster": "https://i.ytimg.com/vi/dayOskI9aZ0/hqdefault.jpg",
+   "yt": "dayOskI9aZ0",
+   "batch": 2,
+   "fresh": true
+  },
+  {
+   "id": "yt-73heUrZWICQ",
+   "cat": "colors",
+   "title": "قوس قزح — آدم ومشمش",
+   "dur": 114,
+   "poster": "https://i.ytimg.com/vi/73heUrZWICQ/hqdefault.jpg",
+   "yt": "73heUrZWICQ",
+   "batch": 2,
+   "fresh": true
+  },
+  {
+   "id": "yt-zjGF6Y7S_gc",
+   "cat": "animals",
+   "title": "أغنية أصوات الحيوانات — مرح كي جي",
+   "dur": 147,
+   "poster": "https://i.ytimg.com/vi/zjGF6Y7S_gc/hqdefault.jpg",
+   "yt": "zjGF6Y7S_gc",
+   "batch": 2,
+   "fresh": true
+  },
+  {
+   "id": "yt-pjXP6i3MEhw",
+   "cat": "animals",
+   "title": "توت توت أصوات حيوانات المزرعة — طم طم",
+   "dur": 196,
+   "poster": "https://i.ytimg.com/vi/pjXP6i3MEhw/hqdefault.jpg",
+   "yt": "pjXP6i3MEhw",
+   "batch": 2,
+   "fresh": true
+  },
+  {
+   "id": "yt-VBjlmwF99OI",
+   "cat": "body",
+   "title": "أجزاء الجسم: من رأسي إلى قدمي — آدم ومشمش",
+   "dur": 115,
+   "poster": "https://i.ytimg.com/vi/VBjlmwF99OI/hqdefault.jpg",
+   "yt": "VBjlmwF99OI",
+   "batch": 2,
+   "fresh": true
+  },
+  {
+   "id": "yt-vi_cyyk3Dog",
+   "cat": "body",
+   "title": "رأس كتفين ركبتين قدمين — قناة أسرتنا",
+   "dur": 170,
+   "poster": "https://i.ytimg.com/vi/vi_cyyk3Dog/hqdefault.jpg",
+   "yt": "vi_cyyk3Dog",
+   "batch": 2,
+   "fresh": true
+  },
+  {
+   "id": "yt-vD98OvvDNEs",
+   "cat": "english",
+   "title": "The Alphabet Song — Super Simple Songs",
+   "dur": 184,
+   "poster": "https://i.ytimg.com/vi/vD98OvvDNEs/hqdefault.jpg",
+   "yt": "vD98OvvDNEs",
+   "batch": 2,
+   "fresh": true
+  },
+  {
+   "id": "yt-kDdg2M1_EuE",
+   "cat": "english",
+   "title": "The Alphabet Is So Much Fun — Super Simple",
+   "dur": 124,
+   "poster": "https://i.ytimg.com/vi/kDdg2M1_EuE/hqdefault.jpg",
+   "yt": "kDdg2M1_EuE",
+   "batch": 2,
+   "fresh": true
+  },
+  {
+   "id": "yt-ccEpTTZW34g",
+   "cat": "english",
+   "title": "The Alphabet Song — Finny the Shark",
+   "dur": 120,
+   "poster": "https://i.ytimg.com/vi/ccEpTTZW34g/hqdefault.jpg",
+   "yt": "ccEpTTZW34g",
+   "batch": 2,
+   "fresh": true
+  },
+  {
+   "id": "yt--62RtR-TNQw",
+   "cat": "islamic",
+   "title": "أغنية بسم الله — قناة هدهد",
+   "dur": 120,
+   "poster": "https://i.ytimg.com/vi/-62RtR-TNQw/hqdefault.jpg",
+   "yt": "-62RtR-TNQw",
+   "batch": 2,
+   "fresh": true
+  },
+  {
+   "id": "yt-O1A2aS6VFsw",
+   "cat": "islamic",
+   "title": "أنشودة بسم الله حياتي (بدون إيقاع) — ريحانة",
+   "dur": 156,
+   "poster": "https://i.ytimg.com/vi/O1A2aS6VFsw/hqdefault.jpg",
+   "yt": "O1A2aS6VFsw",
+   "batch": 2,
+   "fresh": true
+  },
+  {
+   "id": "yt-rJIsyMuk5rU",
+   "cat": "quran",
+   "title": "سورة الفاتحة بالترديد — قناة داوود",
+   "dur": 196,
+   "poster": "https://i.ytimg.com/vi/rJIsyMuk5rU/hqdefault.jpg",
+   "yt": "rJIsyMuk5rU",
+   "batch": 2,
+   "fresh": true
+  },
+  {
+   "id": "yt-iHH9graIJAo",
+   "cat": "quran",
+   "title": "المعوذات ٣ مرات — أضواء kids",
+   "dur": 265,
+   "poster": "https://i.ytimg.com/vi/iHH9graIJAo/hqdefault.jpg",
+   "yt": "iHH9graIJAo",
+   "batch": 2,
+   "fresh": true
+  },
+  {
+   "id": "yt-UHVcRjfufic",
+   "cat": "calm",
+   "title": "يلا تنام (بدون موسيقى) — نون تون",
+   "dur": 748,
+   "poster": "https://i.ytimg.com/vi/UHVcRjfufic/hqdefault.jpg",
+   "yt": "UHVcRjfufic",
+   "batch": 2,
+   "fresh": true
+  },
+  {
+   "id": "yt-WkaQfFrXzMA",
+   "cat": "calm",
+   "title": "يرعاك الرحمن — ريحانة",
+   "dur": 301,
+   "poster": "https://i.ytimg.com/vi/WkaQfFrXzMA/hqdefault.jpg",
+   "yt": "WkaQfFrXzMA",
+   "batch": 2,
+   "fresh": true
+  },
+  {
+   "id": "yt-tPnB3C6onNE",
+   "cat": "calm",
+   "title": "أغنية النجمة (بدون موسيقى) — قناة أسرتنا",
+   "dur": 146,
+   "poster": "https://i.ytimg.com/vi/tPnB3C6onNE/hqdefault.jpg",
+   "yt": "tPnB3C6onNE",
+   "batch": 2,
+   "fresh": true
   }
  ]
 }

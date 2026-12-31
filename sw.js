@@ -1,6 +1,6 @@
 importScripts('store.js');
 
-var V = 'yaqeen-v10';
+var V = 'yaqeen-v11';
 var SHELL = ['./', './index.html', './store.js', './content.json', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 /* ---------- استقبال المشاركة (POST) ---------- */
