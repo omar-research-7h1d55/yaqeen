@@ -1,7 +1,7 @@
 {
- "version": 5,
+ "version": 6,
  "updated": "2026-12-31",
- "note": "categories = الأقسام. items = فيديوهات عيّنة من إنتاجنا + فيديوهات يوتيوب مضمّنة (yt). فيديوهات رحيم بتتخزن على الموبايل من شاشة الأب.",
+ "note": "categories = الأقسام. items = فيديوهات عيّنة من إنتاجنا + فيديوهات مرخّصة (file) + فيديوهات يوتيوب مضمّنة (yt). فيديوهات رحيم بتتخزن على الموبايل من شاشة الأب.",
  "categories": [
   {
    "id": "new",
@@ -334,6 +334,240 @@
    "yt": "tPnB3C6onNE",
    "batch": 2,
    "fresh": true
+  },
+  {
+   "id": "lib-puppy-black",
+   "cat": "animals",
+   "title": "جِرْو أسود بيلعب في الحديقة",
+   "src": "lib-puppy-black (2).mp4",
+   "poster": "lib-puppy-black (2).jpg",
+   "dur": 12,
+   "age": 2,
+   "batch": 3,
+   "file": true,
+   "cred": {
+    "t": "2015-11-11 Labradoodle Berlin.webm",
+    "a": "Meine Mutter (Erlaubnis liegt vor)",
+    "l": "CC BY-SA 4.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:2015-11-11_Labradoodle_Berlin.webm"
+   }
+  },
+  {
+   "id": "lib-puppies-two",
+   "cat": "animals",
+   "title": "جِرْوان بيلعبوا في الحديقة",
+   "src": "lib-puppies-two (2).mp4",
+   "poster": "lib-puppies-two (2).jpg",
+   "dur": 45,
+   "age": 2,
+   "batch": 3,
+   "file": true,
+   "cred": {
+    "t": "Goldendoodle and Black Lab puppies play fighting in slow motion.webm",
+    "a": "Tim Sweet",
+    "l": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Goldendoodle_and_Black_Lab_puppies_play_fighting_in_slow_motion.webm"
+   }
+  },
+  {
+   "id": "lib-puppies-home",
+   "cat": "animals",
+   "title": "جِرْوان في البيت",
+   "src": "lib-puppies-home (2).mp4",
+   "poster": "lib-puppies-home (2).jpg",
+   "dur": 23,
+   "age": 2,
+   "batch": 3,
+   "file": true,
+   "cred": {
+    "t": "Puppiesplaying-tokyoarea-jan7-2020.webm",
+    "a": "Nesnad",
+    "l": "CC BY 4.0",
+    "lu": "https://creativecommons.org/licenses/by/4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Puppiesplaying-tokyoarea-jan7-2020.webm"
+   }
+  },
+  {
+   "id": "lib-elephant-baby",
+   "cat": "animals",
+   "title": "فيل صغير بيرتاح",
+   "src": "lib-elephant-baby (2).mp4",
+   "poster": "lib-elephant-baby (2).jpg",
+   "dur": 35,
+   "age": 2,
+   "batch": 3,
+   "file": true,
+   "cred": {
+    "t": "A young African elephant resting.webm",
+    "a": "Regina Hart",
+    "l": "CC BY 2.0",
+    "lu": "https://creativecommons.org/licenses/by/2.0",
+    "u": "https://commons.wikimedia.org/wiki/File:A_young_African_elephant_resting.webm"
+   }
+  },
+  {
+   "id": "lib-cat-groom",
+   "cat": "animals",
+   "title": "قطة بتنضّف نفسها",
+   "src": "lib-cat-groom (2).mp4",
+   "poster": "lib-cat-groom (2).jpg",
+   "dur": 23,
+   "age": 2,
+   "batch": 3,
+   "file": true,
+   "cred": {
+    "t": "Housecat Grooming Itself.webm",
+    "a": "Thebombzen",
+    "l": "CC BY-SA 4.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Housecat_Grooming_Itself.webm"
+   }
+  },
+  {
+   "id": "lib-cat-bag",
+   "cat": "animals",
+   "title": "قطة جوه الشنطة",
+   "src": "lib-cat-bag (2).mp4",
+   "poster": "lib-cat-bag (2).jpg",
+   "dur": 17,
+   "age": 2,
+   "batch": 3,
+   "file": true,
+   "cred": {
+    "t": "Cat in a Bag.webm",
+    "a": "Roger Braunstein",
+    "l": "CC BY 2.0",
+    "lu": "https://creativecommons.org/licenses/by/2.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Cat_in_a_Bag.webm"
+   }
+  },
+  {
+   "id": "lib-cat-plant",
+   "cat": "animals",
+   "title": "قطة بتلعب بورقة",
+   "src": "lib-cat-plant (2).mp4",
+   "poster": "lib-cat-plant (2).jpg",
+   "dur": 30,
+   "age": 2,
+   "batch": 3,
+   "file": true,
+   "cred": {
+    "t": "\"Arya\" Cat plays with Acalypha indica-Pilangsari-2019.webm",
+    "a": "Aris Riyanto",
+    "l": "CC BY-SA 4.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:%22Arya%22_Cat_plays_with_Acalypha_indica-Pilangsari-2019.webm"
+   }
+  },
+  {
+   "id": "lib-sheep-close",
+   "cat": "animals",
+   "title": "خروف",
+   "src": "lib-sheep-close (2).mp4",
+   "poster": "lib-sheep-close (2).jpg",
+   "dur": 7,
+   "age": 2,
+   "batch": 3,
+   "file": true,
+   "cred": {
+    "t": "Roemyî.webm",
+    "a": "Lucyin",
+    "l": "CC BY-SA 4.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Roemy%C3%AE.webm"
+   }
+  },
+  {
+   "id": "lib-sheep-eat",
+   "cat": "animals",
+   "title": "خروف بيأكل",
+   "src": "lib-sheep-eat (2).mp4",
+   "poster": "lib-sheep-eat (2).jpg",
+   "dur": 17,
+   "age": 2,
+   "batch": 3,
+   "file": true,
+   "cred": {
+    "t": "Mini Zoo zámek Myslibořice video - ovce.webm",
+    "a": "Pohled 111",
+    "l": "CC BY-SA 4.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Mini_Zoo_z%C3%A1mek_Myslibo%C5%99ice_video_-_ovce.webm"
+   }
+  },
+  {
+   "id": "lib-cow",
+   "cat": "animals",
+   "title": "بقرة بترعى",
+   "src": "lib-cow (2).mp4",
+   "poster": "lib-cow (2).jpg",
+   "dur": 15,
+   "age": 2,
+   "batch": 3,
+   "file": true,
+   "cred": {
+    "t": "Cow grazing in the farm.webm",
+    "a": "B722N",
+    "l": "CC BY-SA 4.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Cow_grazing_in_the_farm.webm"
+   }
+  },
+  {
+   "id": "lib-hen-chick",
+   "cat": "animals",
+   "title": "دجاجة وكتكوتها",
+   "src": "lib-hen-chick (2).mp4",
+   "poster": "lib-hen-chick (2).jpg",
+   "dur": 35,
+   "age": 2,
+   "batch": 3,
+   "file": true,
+   "cred": {
+    "t": "A hen and its chick living their habitat.webm",
+    "a": "Kwameghana",
+    "l": "CC BY-SA 4.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:A_hen_and_its_chick_living_their_habitat.webm"
+   }
+  },
+  {
+   "id": "lib-waterfall",
+   "cat": "calm",
+   "title": "شلال",
+   "src": "lib-waterfall (2).mp4",
+   "poster": "lib-waterfall (2).jpg",
+   "dur": 13,
+   "age": 2,
+   "batch": 3,
+   "file": true,
+   "cred": {
+    "t": "Водоспад Магура.webm",
+    "a": "Gudyma s",
+    "l": "CC BY-SA 4.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%B4%D0%BE%D1%81%D0%BF%D0%B0%D0%B4_%D0%9C%D0%B0%D0%B3%D1%83%D1%80%D0%B0.webm"
+   }
+  },
+  {
+   "id": "lib-water",
+   "cat": "calm",
+   "title": "ميه بتجري",
+   "src": "lib-water (2).mp4",
+   "poster": "lib-water (2).jpg",
+   "dur": 40,
+   "age": 2,
+   "batch": 3,
+   "file": true,
+   "cred": {
+    "t": "Білий Нижній.webm",
+    "a": "Gudyma s",
+    "l": "CC BY-SA 3.0",
+    "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+    "u": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%96%D0%BB%D0%B8%D0%B9_%D0%9D%D0%B8%D0%B6%D0%BD%D1%96%D0%B9.webm"
+   }
   }
  ]
 }

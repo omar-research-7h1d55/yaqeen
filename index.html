@@ -70,6 +70,7 @@ input{font-family:inherit;}
 .tag{position:absolute; inset-inline-end:10px; top:10px; background:var(--gold); color:#3B2A00;
   font-size:12px; font-weight:800; padding:4px 9px; border-radius:9px;}
 .tag.mine{background:#DFF1E6; color:#1E6B45;}
+.tag.lib{background:#E7F1F8; color:#14496B;}
 .vmeta{padding:12px 14px 14px; display:flex; flex-direction:column; gap:5px;}
 .vtitle{font-size:18px; font-weight:700; line-height:1.5;}
 .vsub{font-size:12px; color:var(--ink2); font-weight:600;}
@@ -271,14 +272,15 @@ function renderCat(){
     +'<div class="catbar"><h2>'+esc(c.name)+'</h2></div><div class="spacer"></div></div>';
   html+='<div class="cards">';
   list.forEach(function(it){
-    var isSample=!!it.sample, isYT=!!it.yt;
+    var isSample=!!it.sample, isYT=!!it.yt, isLib=!!it.file;
     html+='<button class="vcard" data-item="'+it.id+'">'
       +'<span class="thumb"><img loading="lazy" src="'+it.poster+'" alt="">'
       +'<span class="dur">'+mmss(it.dur)+'</span>'
-      +(isYT?'<span class="tag mine">يوتيوب</span>':(isSample?'<span class="tag">عيّنة</span>':'<span class="tag mine">من عندنا</span>'))
+      +(isYT?'<span class="tag mine">يوتيوب</span>':(isLib?'<span class="tag lib">مرخّص</span>':(isSample?'<span class="tag">عيّنة</span>':'<span class="tag mine">من عندنا</span>')))
       +'</span>'
       +'<span class="vmeta"><span class="vtitle">'+esc(it.title)+'</span>'
       +(isSample?'<span class="vsub">عيّنة شكل — امسحها من شاشة الأب لما تضيف فيديوهاتك</span>':'')
+      +(isLib?'<span class="vsub">'+esc(it.cred.a)+' · '+esc(it.cred.l)+' · ويكيميديا كومنز</span>':'')
       +'</span>'
       +'</button>';
   });
@@ -314,14 +316,14 @@ function renderPlayer(){
   var it=view.item;
   endedShown=false; playing=!!view.item.yt?false:true;
   var src=it.src;
-  if(!it.sample){ src=''; }
+  if(!it.sample && !it.file){ src=''; }
   var html='<div class="pscreen"><div class="top"><button class="iconbtn" data-back="1" aria-label="رجوع">→</button><div class="spacer"></div></div>';
   var inner;
   if(it.yt){
     inner='<iframe id="ytf" title="'+esc(it.title)+'" src="https://www.youtube-nocookie.com/embed/'+it.yt+'?enablejsapi=1&rel=0&modestbranding=1&playsinline=1&fs=0&controls=0&iv_load_policy=3&origin='+encodeURIComponent(location.origin)+'" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#000"></iframe>'
       +'<div class="shield" id="ytshield" data-resume="1"></div>';
   } else {
-    inner='<video id="v" '+(it.sample?'src="'+it.src+'"':'')+' poster="'+it.poster+'" playsinline preload="metadata" webkit-playsinline></video>'
+    inner='<video id="v" '+((it.sample||it.file)?'src="'+it.src+'"':'')+' poster="'+it.poster+'" playsinline preload="metadata" webkit-playsinline></video>'
     +'<div class="shield" data-resume="1"></div><div class="ended" id="endedbox" style="display:none">'
     +'<div class="big">خلصنا</div>'
     +'<button data-replay="1">تاني من الأول</button>'
@@ -333,14 +335,17 @@ function renderPlayer(){
   html+='<div class="pcontrols">'+(it.yt?'':'<button data-pp="1" class="main" id="ppbtn">إيقاف مؤقت</button>')+''
     +'<button data-replay="1">من الأول</button>'
     +'<button data-back="1">رجوع</button></div>';
-  html+='<div class="pnote">'+(it.yt?'فيديو من يوتيوب، محتاج نت. مفيش توصيات ولا أي حاجة بتتفتح بره.':((it.sample?'فيديو عيّنة من إنتاجنا — جزء من التطبيق، بيشتغل من غير نت.':'الفيديو ده متخزّن على الموبايل — بيشتغل من غير نت.')+' مفيش إعلانات ولا أي حاجة بتتفتح بره.'))+'</div></div>';
+  var pnote=it.yt?'فيديو من يوتيوب، محتاج نت. مفيش توصيات ولا أي حاجة بتتفتح بره.'
+    :(it.file?('فيديو مرخّص ('+esc(it.cred.l)+') — '+esc(it.cred.a)+'، من ويكيميديا كومنز. المصدر والرخصة في شاشة الأب. مفيش إعلانات ولا أي حاجة بتتفتح بره.')
+    :((it.sample?'فيديو عيّنة من إنتاجنا — جزء من التطبيق، بيشتغل من غير نت.':'الفيديو ده متخزّن على الموبايل — بيشتغل من غير نت.')+' مفيش إعلانات ولا أي حاجة بتتفتح بره.'));
+  html+='<div class="pnote">'+pnote+'</div></div>';
   app.innerHTML=html;
   startTick();
   if(ST.settings.lock) goFullscreen();
   if(it.yt){ ytSetup(); return; }
   var v=document.getElementById('v');
   if(!v) return;
-  if(!it.sample){
+  if(!it.sample && !it.file){
     dbGet('blob',it.id).then(function(blob){
       if(!blob){ return; }
       objURL=URL.createObjectURL(blob);
@@ -448,9 +453,23 @@ function renderParent(){
     });
     html+='</div>';
   }
-  var samples=DATA.items.length;
+  var samples=DATA.items.filter(function(it){ return it.sample; }).length;
   if(samples) html+='<div class="hint" style="padding:10px 0 4px;text-align:start">فيه '+ar(samples)+' فيديو عيّنة من إنتاجنا (مكتوب عليهم «عيّنة»). امسحهم من الريبو لما تضيف فيديوهاتك.</div>';
   html+='</div>';
+
+  var libs=DATA.items.filter(function(it){ return it.file; });
+  if(libs.length){
+    html+='<div class="card"><h3>مصادر وتراخيص</h3>';
+    libs.forEach(function(it){
+      html+='<div class="vrow" style="align-items:flex-start"><div class="t" style="padding:2px 0">'
+        +'<b style="white-space:normal">'+esc(it.title)+'</b>'
+        +'<span>'+esc(it.cred.a)+' · '+esc(it.cred.l)+'</span>'
+        +'<span dir="ltr" style="display:block;word-break:break-all;font-size:10.5px;line-height:1.5">'+esc(it.cred.u)+'</span>'
+        +'<span dir="ltr" style="display:block;word-break:break-all;font-size:10.5px;line-height:1.5">'+esc(it.cred.lu)+'</span>'
+        +'</div></div>';
+    });
+    html+='<div class="hint" style="text-align:start;padding:8px 0 2px">الفيديوهات دي من ويكيميديا كومنز، مذكور معاها المؤلف والرخصة. رخصة CC BY-SA معناها إن ملف الفيديو نفسه يفضل تحت نفس الرخصة.</div></div>';
+  }
 
   html+='<div class="card"><h3>مدة الجلسة</h3><div class="row"><span class="k">بعد كام دقيقة نقفل؟</span></div><div class="seg" data-set="sessionMin">';
   [10,15,20,30].forEach(function(m){ html+='<button data-val="'+m+'" class="'+(ST.settings.sessionMin===m?'on':'')+'">'+ar(m)+' د</button>'; });

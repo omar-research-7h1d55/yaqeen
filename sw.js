@@ -1,6 +1,6 @@
 importScripts('store.js');
 
-var V = 'yaqeen-v11';
+var V = 'yaqeen-v12';
 var SHELL = ['./', './index.html', './store.js', './content.json', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 /* ---------- استقبال المشاركة (POST) ---------- */
@@ -65,6 +65,24 @@ self.addEventListener('fetch', function (e) {
   }
   if (req.method !== 'GET') return;
   if (url.origin !== location.origin) return;
+
+  /* فيديوهات المكتبة: تتحفظ عند أول تشغيل، وبعدها تشتغل من غير نت
+     (بنطلب الملف كامل مرة واحدة عشان يتحفظ، مش range) */
+  if (/\.mp4$/i.test(url.pathname)) {
+    e.respondWith(caches.open(V).then(function (c) {
+      return c.match(url.href).then(function (hit) {
+        if (hit) return hit;
+        return fetch(url.href, { cache: 'no-store' }).then(function (res) {
+          if (res.ok && res.status === 200) {
+            var copy = res.clone();
+            c.put(url.href, copy).catch(function () {});
+          }
+          return res;
+        }).catch(function () { return fetch(req); });
+      });
+    }).catch(function () { return fetch(req); }));
+    return;
+  }
 
   if (req.mode === 'navigate') {
     e.respondWith(caches.open(V).then(function (c) {
