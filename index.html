@@ -834,7 +834,7 @@ function renderShell(){
 }
 function useData(d){
   DATA=d;
-  d.items.forEach(function(it){ if(!it.yt) it.sample=true; });
+  d.items.forEach(function(it){ if(!it.yt && !it.file) it.sample=true; });
   MAXB=1; d.items.forEach(function(it){ if(it.batch>MAXB) MAXB=it.batch; });
 }
 
