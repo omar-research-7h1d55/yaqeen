@@ -134,6 +134,7 @@ input{font-family:inherit;}
 .btn.red{background:var(--red);}
 .btn:active{transform:translateY(2px);}
 .foot{text-align:center; font-size:12px; color:var(--ink2); line-height:1.9; padding:8px 4px 24px;}
+.warn.ok{background:#E7F6EC; color:#1E6B45;}
 .warn{background:#FDEDE8; color:#8A2E1C; border-radius:14px; padding:12px 14px; font-size:14px; font-weight:700; line-height:1.7; margin:10px 0;}
 .vrow{display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--line);}
 .vrow:last-child{border-bottom:0;}
@@ -162,7 +163,7 @@ var LS='yaqeen.v2';
 var DEF={settings:{sessionMin:15,dailyMin:20,pin:'7391',batch:1,lock:true},watch:{}};
 var ST=null, DATA=null, view={name:'home',cat:null,item:null};
 var sessionSpent=0, extraSec=0, tickId=null, playing=false, pinBuf='', pinAfter=null, endedShown=false;
-var MAXB=1, MINE=[], DB=null, objURL=null, addDraft=null, moveId=null, NOTICE='';
+var MAXB=1, MINE=[], DB=null, objURL=null, addDraft=null, moveId=null, NOTICE='', OKNOTE=false;
 
 /* ---------- storage ---------- */
 function load(){
@@ -242,7 +243,7 @@ function renderHome(){
   if(!DATA) return;
   var html='<div class="top" id="topbar"><div class="brand" id="brand">يقين<small>مكتبتها الصغيرة</small></div><div class="spacer"></div>'
     +'<button class="exitbtn" data-exit="1">خروج</button></div>';
-  if(NOTICE){ html+='<div class="warn" style="margin:0 16px 8px" id="notice">'+esc(NOTICE)+'</div>'; }
+  if(NOTICE){ html+='<div class="warn'+(OKNOTE?' ok':'')+'" style="margin:0 16px 8px" id="notice">'+esc(NOTICE)+'</div>'; }
   html+='<div class="tiles">';
   DATA.categories.forEach(function(c){
     var n=itemsOf(c.id).length;
@@ -538,9 +539,9 @@ function startTick(){
 function stopTick(){ if(tickId){ clearInterval(tickId); tickId=null; } }
 function doExit(){
   save(); sessionSpent=0; extraSec=0; releaseURL();
-  NOTICE='اتقفلت الجلسة ✓ — اقفل التطبيق من زرار الهوم';
+  NOTICE='اتقفلت الجلسة ✓ — اقفل التطبيق من زرار الهوم'; OKNOTE=true;
   view={name:'home',cat:null,item:null}; render();
-  setTimeout(function(){ if(NOTICE==='اتقفلت الجلسة ✓ — اقفل التطبيق من زرار الهوم'){ NOTICE=''; if(view.name==='home') render(); } },8000);
+  setTimeout(function(){ if(OKNOTE){ OKNOTE=false; NOTICE=''; if(view.name==='home') render(); } },8000);
   try{ window.close(); }catch(e){}
 }
 function goRest(){ save(); playing=false; stopTick(); releaseURL(); view={name:'rest',cat:null,item:null}; render(); }
@@ -564,9 +565,9 @@ app.addEventListener('click',function(e){
   if(!el) return;
   var d=el.dataset;
 
-  if(d.cat){ NOTICE=''; releaseURL(); view={name:'cat',cat:d.cat,item:null}; render(); return; }
+  if(d.cat){ NOTICE=''; OKNOTE=false; releaseURL(); view={name:'cat',cat:d.cat,item:null}; render(); return; }
   if(d.item){ releaseURL(); view={name:'player',cat:view.cat,item:itemById(d.item)}; render(); return; }
-  if(d.home){ releaseURL(); sessionSpent=0; extraSec=0; view={name:'home',cat:null,item:null}; render(); return; }
+  if(d.home){ releaseURL(); view={name:'home',cat:null,item:null}; render(); return; }
   if(d.back){ releaseURL(); view={name:'cat',cat:view.cat,item:null}; render(); return; }
   if(d.replay){
     var v=document.getElementById('v');
@@ -608,7 +609,7 @@ app.addEventListener('click',function(e){
     if(p&&/^\d{4}$/.test(p)){ ST.settings.pin=p; save(); window.alert('اتغيّر ✓'); }
     return;
   }
-  if(d.resetday){ ST.watch[dayKey()]=0; sessionSpent=0; save(); renderParent(); return; }
+  if(d.resetday){ ST.watch[dayKey()]=0; sessionSpent=0; extraSec=0; save(); renderParent(); return; }
   if(d.exit){ openPin('exit'); return; }
   if(d.exitnow){ doExit(); return; }
   if(d.more){ extraSec+=300; renderParent(); return; }
@@ -722,7 +723,7 @@ function hydrate(){
 function checkPin(){
   if(pinBuf===ST.settings.pin){
     pinBuf='';
-    if(pinAfter==='parent'){ sessionSpent=0; extraSec=0; view={name:'parent',cat:null,item:null}; render(); }
+    if(pinAfter==='parent'){ view={name:'parent',cat:null,item:null}; render(); }
     else if(pinAfter==='exit'){ doExit(); }
     else { view={name:'home',cat:null,item:null}; render(); }
   } else {
