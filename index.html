@@ -447,7 +447,7 @@ function afterMemSave(r){
     if(r.added<0){ NOTICE='مساحة الموبايل خلصت أو المتصفح رفض الحفظ. جرّب تمسح صور قديمة الأول.'; OKNOTE=false; }
     else if(r.added===0&&r.big>0){ NOTICE='الصورة كبيرة جدًا على الحفظ. جرّب صورة أصغر.'; OKNOTE=false; }
     else { NOTICE='اتضاف '+ar(r.added)+' ذكرى على الموبايل. مفيش حاجة اترفعت على أي سيرفر.'; OKNOTE=true; }
-    if(view.name==='mem'||view.name==='parent') render(); else { view={name:'mem',cat:null,item:null}; render(); }
+    view={name:'mem',cat:null,item:null}; render();
     setTimeout(function(){ if(NOTICE){ NOTICE=''; OKNOTE=false; if(view.name==='mem'||view.name==='parent') render(); } },6000);
   });
 }
@@ -567,6 +567,7 @@ function renderParent(){
   var total=days.reduce(function(a,b){return a+b.s;},0);
   var overDaily=(ST.settings.dailyMin*60<=todaySec());
   var html='<div class="screen">';
+  if(NOTICE){ html+='<div class="warn'+(OKNOTE?' ok':'')+'" style="margin:0 0 8px">'+esc(NOTICE)+'</div>'; }
   html+='<div class="top" style="padding:0 0 10px"><h2 style="margin:0;font-size:22px;font-weight:800">إعدادات البيت</h2><div class="spacer"></div>'
     +'<button class="iconbtn" data-home="1" aria-label="تم">✓</button></div>';
 
