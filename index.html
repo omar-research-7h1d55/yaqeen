@@ -444,8 +444,9 @@ function renderParent(){
   var top=vs.filter(function(x){ return x.s>0; });
   if(!top.length){ html+='<div class="hint" style="padding:4px 0;text-align:start">لسه مفيش بيانات. أول ما تتفرج على فيديو هتلاقي الأرقام هنا.</div>'; }
   else {
-    top.slice(0,5).forEach(function(x){ html+='<div class="row"><span class="k">'+esc(x.t)+'</span><span class="v">'+(x.s<60?(ar(Math.round(x.s))+' ث'):(mins(x.s)+' د'))+'</span></div>'; });
-    var sk=vs.filter(function(x){ return x.o>=2 && (x.s/Math.max(1,x.o))<12; }).slice(0,3);
+    var shown=top.slice(0,5);
+    shown.forEach(function(x){ html+='<div class="row"><span class="k">'+esc(x.t)+'</span><span class="v">'+(x.s<60?(ar(Math.round(x.s))+' ث'):(mins(x.s)+' د'))+'</span></div>'; });
+    var sk=vs.filter(function(x){ return shown.indexOf(x)<0 && x.o>=2 && (x.s/Math.max(1,x.o))<12; }).slice(0,3);
     if(sk.length) html+='<div class="hint" style="padding:6px 0 0;text-align:start">بتتخطاها: '+sk.map(function(x){ return esc(x.t); }).join('، ')+'</div>';
   }
   html+='</div>';
