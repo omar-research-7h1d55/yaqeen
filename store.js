@@ -1,6 +1,6 @@
 /* يقين — تخزين مشترك بين الصفحة والـservice worker */
 (function (global) {
-  var DB_NAME = 'yaqeen-db', DB_VER = 1;
+  var DB_NAME = 'yaqeen-db', DB_VER = 2;
   var MAX = 300 * 1024 * 1024; /* ٣٠٠ ميجا للفيديو الواحد */
 
   function openDB() {
@@ -10,6 +10,7 @@
         var db = r.result;
         if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'id' });
         if (!db.objectStoreNames.contains('blob')) db.createObjectStore('blob');
+        if (!db.objectStoreNames.contains('mem')) db.createObjectStore('mem', { keyPath: 'id' });
       };
       r.onsuccess = function () { res(r.result); };
       r.onerror = function () { rej(r.error); };

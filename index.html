@@ -164,7 +164,7 @@ var LS='yaqeen.v2';
 var DEF={settings:{sessionMin:15,dailyMin:20,pin:'7391',batch:1,lock:true},watch:{}};
 var ST=null, DATA=null, view={name:'home',cat:null,item:null};
 var sessionSpent=0, extraSec=0, tickId=null, playing=false, pinBuf='', pinAfter=null, endedShown=false;
-var MAXB=1, MINE=[], DB=null, objURL=null, addDraft=null, moveId=null, NOTICE='', OKNOTE=false;
+var MAXB=1, MINE=[], MEM=[], memCanAdd=false, pendingDel=null, pendingClear=false, DB=null, objURL=null, addDraft=null, moveId=null, NOTICE='', OKNOTE=false;
 
 /* ---------- storage ---------- */
 function load(){
@@ -224,6 +224,7 @@ function glyph(c){
   if(c.id==='english') return '<span class="glyph">ABC</span>';
   if(c.id==='new') return '<span class="glyph">+</span>';
   if(c.id==='adab') return '<span class="glyph">أدب</span>';
+  if(c.id==='memories') return '<span class="glyph">♥</span>';
   return SVG[c.id]||'';
 }
 
@@ -239,6 +240,8 @@ function render(){
   else if(view.name==='pin') renderPin();
   else if(view.name==='parent') renderParent();
   else if(view.name==='add') renderAdd();
+  else if(view.name==='mem') renderMem();
+  else if(view.name==='memview') renderMemView();
   window.scrollTo(0,0);
 }
 
@@ -249,14 +252,15 @@ function renderHome(){
   if(NOTICE){ html+='<div class="warn'+(OKNOTE?' ok':'')+'" style="margin:0 16px 8px" id="notice">'+esc(NOTICE)+'</div>'; }
   html+='<div class="tiles">';
   DATA.categories.forEach(function(c){
-    var n=itemsOf(c.id).length;
-    if(!n) return;
+    var isMem=(c.id==='memories');
+    var n=isMem?MEM.length:itemsOf(c.id).length;
+    if(!n && !isMem) return;
     var wide=(c.id==='calm');
     var bg=wide?'#14496B':c.bg, fg=wide?'#FFF6EC':c.fg, nm=wide?'#FFF6EC':c.fg, ct=wide?'rgba(255,246,236,.7)':c.fg;
     html+='<button class="tile'+(wide?' wide':'')+'" data-cat="'+c.id+'" style="background:'+bg+';color:'+nm+'">'
       +'<span class="em" style="color:'+fg+'">'+glyph(c)+'</span>'
       +'<span class="tx"><span class="nm">'+esc(c.name)+'</span>'
-      +(wide?'':'<span class="ct" style="color:'+ct+'">'+ar(n)+' فيديو</span>')+'</span>'
+      +(wide?'':'<span class="ct" style="color:'+ct+'">'+ar(n)+(isMem?' ذكرى':' فيديو')+'</span>')+'</span>'
       +'</button>';
   });
   if(!DATA.categories.some(function(c){ return itemsOf(c.id).length; })){
@@ -378,6 +382,149 @@ function showEnded(){
   var b=document.getElementById('endedbox'); if(b) b.style.display='flex';
 }
 
+/* ---------- ذكريات يقين (محلي بالكامل) ---------- */
+var memURL=null;
+function loadMem(){
+  if(!DB){ MEM=[]; return Promise.resolve(); }
+  return dbAll('mem').then(function(l){
+    l.sort(function(a,b){ return (b.added||0)-(a.added||0); });
+    MEM=l;
+  }).catch(function(){ MEM=[]; });
+}
+function memSize(){ var t=0; for(var i=0;i<MEM.length;i++) t+=(MEM[i].size||0); return t; }
+function shrink(file){
+  return new Promise(function(res){
+    var isVid=(file.type||'').indexOf('video')===0;
+    if(isVid){ return res({kind:'video', blob:file, size:file.size, thumb:''}); }
+    var img=new Image(), url=URL.createObjectURL(file);
+    img.onload=function(){
+      try{
+        var max=1400, w=img.naturalWidth||1, h=img.naturalHeight||1, sc=Math.min(1,max/Math.max(w,h));
+        var cw=Math.max(1,Math.round(w*sc)), ch=Math.max(1,Math.round(h*sc));
+        var cv=document.createElement('canvas'); cv.width=cw; cv.height=ch;
+        cv.getContext('2d').drawImage(img,0,0,cw,ch);
+        var ts=Math.min(1,320/Math.max(cw,ch));
+        var tc=document.createElement('canvas'); tc.width=Math.max(1,Math.round(cw*ts)); tc.height=Math.max(1,Math.round(ch*ts));
+        tc.getContext('2d').drawImage(cv,0,0,tc.width,tc.height);
+        var thumb=tc.toDataURL('image/jpeg',0.6);
+        cv.toBlob(function(b){
+          URL.revokeObjectURL(url);
+          res({kind:'photo', blob:b||file, size:(b?b.size:file.size), thumb:thumb});
+        },'image/jpeg',0.72);
+      }catch(e){ URL.revokeObjectURL(url); res({kind:'photo', blob:file, size:file.size, thumb:''}); }
+    };
+    img.onerror=function(){ URL.revokeObjectURL(url); res({kind:'photo', blob:file, size:file.size, thumb:''}); };
+    img.src=url;
+  });
+}
+function saveMemories(files){
+  return YQ.openDB().then(function(db){
+    return YQ.persist().then(function(){
+      var jobs=[];
+      for(var i=0;i<files.length;i++) jobs.push(shrink(files[i]));
+      return Promise.all(jobs).then(function(res){
+        var tx=db.transaction(['mem','blob'],'readwrite');
+        var ms=tx.objectStore('mem'), bs=tx.objectStore('blob');
+        var added=0, big=0;
+        res.forEach(function(r,i){
+          if(r.size>120*1024*1024){ big++; return; }
+          var id='m'+Date.now()+Math.floor(Math.random()*1000)+i;
+          ms.put({id:id,kind:r.kind,title:((files[i].name||'ذكرى').replace(/\.[^.]+$/,'')).slice(0,60),size:r.size,added:Date.now()+i,thumb:r.thumb});
+          bs.put(r.blob,id);
+          added++;
+        });
+        return new Promise(function(ok){
+          tx.oncomplete=function(){ ok({added:added,big:big}); };
+          tx.onerror=function(){ ok({added:-1,big:big}); };
+          tx.onabort=function(){ ok({added:-1,big:big}); };
+        });
+      });
+    });
+  }).catch(function(){ return {added:-1,big:0}; });
+}
+function afterMemSave(r){
+  loadMem().then(function(){
+    if(r.added<0){ NOTICE='مساحة الموبايل خلصت أو المتصفح رفض الحفظ. جرّب تمسح صور قديمة الأول.'; OKNOTE=false; }
+    else if(r.added===0&&r.big>0){ NOTICE='الصورة كبيرة جدًا على الحفظ. جرّب صورة أصغر.'; OKNOTE=false; }
+    else { NOTICE='اتضاف '+ar(r.added)+' ذكرى على الموبايل. مفيش حاجة اترفعت على أي سيرفر.'; OKNOTE=true; }
+    if(view.name==='mem'||view.name==='parent') render(); else { view={name:'mem',cat:null,item:null}; render(); }
+    setTimeout(function(){ if(NOTICE){ NOTICE=''; OKNOTE=false; if(view.name==='mem'||view.name==='parent') render(); } },6000);
+  });
+}
+function bindMemInput(){
+  var f=document.getElementById('memfile');
+  if(!f||f.getAttribute('data-bound')) return;
+  f.setAttribute('data-bound','1');
+  f.addEventListener('change',function(){
+    var files=[];
+    for(var i=0;i<(f.files||[]).length;i++) files.push(f.files[i]);
+    if(!files.length) return;
+    NOTICE='بيتحفظ على الموبايل...'; OKNOTE=true;
+    if(view.name==='mem'||view.name==='parent') render();
+    saveMemories(files).then(afterMemSave);
+  });
+}
+function pickMemories(){
+  var f=document.getElementById('memfile');
+  if(!f) return;
+  f.value='';
+  f.click();
+}
+function memInputHTML(){
+  return '<input type="file" id="memfile" accept="image/*,video/*" multiple style="display:none">';
+}
+function renderMem(){
+  var html='<div class="top"><button class="iconbtn" data-home="1" aria-label="رجوع">→</button><div class="catbar"><h2>ذكريات يقين</h2></div><div class="spacer"></div></div>';
+  if(NOTICE) html+='<div class="warn'+(OKNOTE?' ok':'')+'" style="margin:0 16px 8px">'+esc(NOTICE)+'</div>';
+  if(memCanAdd) html+='<div style="padding:0 16px 10px"><button class="btn" data-memadd2="1" style="background:#3FA9D9">ضيف صور وفيديوهات</button></div>';
+  html+='<div class="cards">';
+  MEM.forEach(function(m){
+    html+='<button class="vcard" data-memview="'+m.id+'">'
+      +'<span class="thumb">'+(m.thumb?'<img loading="lazy" src="'+m.thumb+'" alt="">':'<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:38px">🎬</span>')
+      +(m.kind==='video'?'<span class="tag">فيديو</span>':'')
+      +'</span><span class="vmeta"><span class="vtitle">'+esc(m.title||'ذكرى')+'</span></span></button>';
+  });
+  if(!MEM.length) html+='<div class="empty">لسه مفيش صور.<br>ضيفها من شاشة الأب ← «ذكريات يقين».</div>';
+  html+='</div>'+memInputHTML();
+  app.innerHTML=html;
+  bindMemInput();
+}
+function renderMemView(){
+  var m=view.mem;
+  var html='<div class="pscreen"><div class="top"><button class="iconbtn" data-home="1" aria-label="رجوع">→</button><div class="spacer"></div></div>';
+  html+='<div class="player" style="background:#000">';
+  if(m.kind==='video') html+='<video id="mv" controls playsinline webkit-playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"></video>';
+  else html+='<img id="mv" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain">';
+  html+='</div>';
+  html+='<div class="ptitle">'+esc(m.title||'ذكرى')+'</div>';
+  html+='<div class="pcontrols"><button data-memdel="'+m.id+'" style="background:#FDECEC;color:#A63A55">'+(pendingDel===m.id?'متأكد؟ اضغط تاني':'حذف')+'</button>'
+    +'<button data-home="1">رجوع</button></div></div>';
+  app.innerHTML=html;
+  dbGet('blob',m.id).then(function(b){
+    var el=document.getElementById('mv');
+    if(!el||!b) return;
+    try{ memURL=URL.createObjectURL(b); el.src=memURL; }catch(e){}
+  });
+}
+function exportMemories(){
+  if(!MEM.length){ NOTICE='مفيش ذكريات تتصدّر.'; OKNOTE=false; if(view.name==='parent') render(); return; }
+  var i=0;
+  function next(){
+    if(i>=MEM.length){ NOTICE='خلص التصدير: '+ar(MEM.length)+' ملف نزلوا على الموبايل.'; OKNOTE=true; if(view.name==='parent') render(); setTimeout(function(){ if(NOTICE){NOTICE='';OKNOTE=false; if(view.name==='parent') render();} },6000); return; }
+    var m=MEM[i++];
+    dbGet('blob',m.id).then(function(b){
+      if(b){
+        var a=document.createElement('a');
+        a.href=URL.createObjectURL(b);
+        a.download=(m.title||'memory')+(m.kind==='video'?'.mp4':'.jpg');
+        document.body.appendChild(a); a.click();
+        setTimeout(function(){ try{ URL.revokeObjectURL(a.href); a.remove(); }catch(e){} next(); },800);
+      } else next();
+    }).catch(function(){ next(); });
+  }
+  next();
+}
+
 function renderRest(){
   var over=(ST.settings.dailyMin*60<=todaySec());
   app.innerHTML='<div class="rest">'
@@ -450,6 +597,15 @@ function renderParent(){
     if(sk.length) html+='<div class="hint" style="padding:6px 0 0;text-align:start">بتتخطاها: '+sk.map(function(x){ return esc(x.t); }).join('، ')+'</div>';
   }
   html+='</div>';
+  html+='<div class="card"><h3>ذكريات يقين</h3>'
+    +'<div class="row"><span class="k">عدد الذكريات</span><span class="v">'+ar(MEM.length)+'</span></div>'
+    +'<div class="row"><span class="k">مساحة الذكريات</span><span class="v">'+mb(memSize())+'</span></div>'
+    +'<button class="btn" data-memadd="1" style="background:#3FA9D9">ضيف صور وفيديوهات</button>'
+    +(MEM.length?'<button class="btn" data-memexport="1" style="background:#E7F1F8;color:#14496B;margin-top:8px">تصدير الذكريات</button>'
+      +'<button class="btn" data-memclear="1" style="background:#FDECEC;color:#A63A55;margin-top:8px">'+(pendingClear?'متأكد؟ اضغط تاني':'حذف كل الذكريات')+'</button>':'')
+    +'<div class="hint" style="padding:8px 0 0;text-align:start">الصور بتتخزن على الموبايل بس، ومفيش صورة بتترفع على أي سيرفر. التصدير بينزّل الملفات على الجهاز.</div>'
+    +memInputHTML()
+    +'</div>';
   html+='<div class="card" id="libcard"><h3>المكتبة</h3>'
     +'<div class="row"><span class="k">فيديوهات من موبايلك</span><span class="v">'+ar(MINE.length)+'</span></div>'
     +'<div class="row"><span class="k">مساحة التخزين</span><span class="v" id="stg">…</span></div>'
@@ -511,6 +667,7 @@ function renderParent(){
   html+='<div class="foot">مكتبة مختارة بالإيد — مفيش توصيات ولا بحث.<br>'+esc((DATA.updated||''))+'</div>';
   html+='</div>';
   app.innerHTML=html;
+  bindMemInput();
   storageInfo().then(function(e){
     var el=document.getElementById('stg'); if(!el) return;
     var used=e.usage||0, quota=e.quota||0;
@@ -629,11 +786,40 @@ function openPin(after){ pinAfter=after; view={name:'pin',cat:null,item:null}; r
 
 /* ---------- events ---------- */
 app.addEventListener('click',function(e){
-  var el=e.target.closest?e.target.closest('[data-resume],[data-cat],[data-item],[data-home],[data-back],[data-key],[data-cancel],[data-pp],[data-replay],[data-set],[data-lock],[data-changepin],[data-resetday],[data-exit],[data-exitnow],[data-more],[data-add],[data-del],[data-pickcat],[data-save],[data-canceladd],[data-rmfile],[data-move],[data-setcat]'):null;
+  var el=e.target.closest?e.target.closest('[data-resume],[data-cat],[data-item],[data-home],[data-back],[data-key],[data-cancel],[data-pp],[data-replay],[data-set],[data-lock],[data-changepin],[data-resetday],[data-exit],[data-exitnow],[data-more],[data-add],[data-del],[data-pickcat],[data-save],[data-canceladd],[data-rmfile],[data-move],[data-setcat],[data-memview],[data-memadd],[data-memadd2],[data-memdel],[data-memexport],[data-memclear]'):null;
   if(!el) return;
   var d=el.dataset;
 
-  if(d.cat){ NOTICE=''; OKNOTE=false; releaseURL(); view={name:'cat',cat:d.cat,item:null}; render(); return; }
+  if(d.cat){
+    NOTICE=''; OKNOTE=false; releaseURL();
+    if(d.cat==='memories'){ memCanAdd=false; view={name:'mem',cat:null,item:null}; render(); return; }
+    view={name:'cat',cat:d.cat,item:null}; render(); return;
+  }
+  if(d.memview){
+    var mm=null;
+    for(var mi=0;mi<MEM.length;mi++){ if(MEM[mi].id===d.memview) mm=MEM[mi]; }
+    if(!mm) return;
+    releaseURL(); view={name:'memview',cat:null,item:null,mem:mm}; render(); return;
+  }
+  if(d.memadd){ memCanAdd=true; openPin('memadd'); return; }
+  if(d.memadd2){ pickMemories(); return; }
+  if(d.memexport){ exportMemories(); return; }
+  if(d.memclear){
+    if(!pendingClear){ pendingClear=true; render(); return; }
+    var ids=MEM.map(function(x){return x.id;});
+    var txp=DB.transaction(['mem','blob'],'readwrite');
+    ids.forEach(function(id){ txp.objectStore('mem').delete(id); txp.objectStore('blob').delete(id); });
+    txp.oncomplete=function(){ loadMem().then(function(){ NOTICE='اتشالت '+ar(ids.length)+' ذكرى من الموبايل.'; OKNOTE=false; render(); }); };
+    return;
+  }
+  if(d.memdel){
+    var mid=d.memdel;
+    if(pendingDel!==mid){ pendingDel=mid; render(); return; }
+    var txd=DB.transaction(['mem','blob'],'readwrite');
+    txd.objectStore('mem').delete(mid); txd.objectStore('blob').delete(mid);
+    txd.oncomplete=function(){ loadMem().then(function(){ view={name:'mem',cat:null,item:null}; NOTICE='اتمسحت.'; OKNOTE=false; render(); }); };
+    return;
+  }
   if(d.item){ releaseURL(); view={name:'player',cat:view.cat,item:itemById(d.item)}; render(); return; }
   if(d.home){ releaseURL(); view={name:'home',cat:null,item:null}; render(); return; }
   if(d.back){ releaseURL(); view={name:'cat',cat:view.cat,item:null}; render(); return; }
@@ -801,6 +987,7 @@ function checkPin(){
   if(pinBuf===ST.settings.pin){
     pinBuf='';
     if(pinAfter==='parent'){ view={name:'parent',cat:null,item:null}; render(); }
+    else if(pinAfter==='memadd'){ memCanAdd=true; view={name:'mem',cat:null,item:null}; render(); pickMemories(); }
     else if(pinAfter==='exit'){ doExit(); }
     else { view={name:'home',cat:null,item:null}; render(); }
   } else {
@@ -865,7 +1052,7 @@ if(cached&&cached.categories&&cached.items){
   readQuery();
   render();
 }
-YQ.openDB().then(function(db){ DB=db; return refreshMine(); }).catch(function(){ DB=null; })
+YQ.openDB().then(function(db){ DB=db; return refreshMine(); }).then(function(){ return loadMem(); }).catch(function(){ DB=null; })
 .then(function(){
   return fetch('content.json',{cache:'no-cache'}).then(function(r){ return r.json(); });
 }).then(function(d){
