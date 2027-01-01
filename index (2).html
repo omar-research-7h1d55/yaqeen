@@ -171,6 +171,7 @@ function load(){
   try{ ST=JSON.parse(localStorage.getItem(LS))||JSON.parse(localStorage.getItem('yaqeen.v1'))||null; }catch(e){ ST=null; }
   if(!ST||!ST.settings){ ST=JSON.parse(JSON.stringify(DEF)); }
   ST.watch=ST.watch||{};
+  ST.vid=ST.vid||{};
   var d=ST.settings;
   if(typeof d.sessionMin!=='number') d.sessionMin=15;
   if(typeof d.dailyMin!=='number') d.dailyMin=20;
@@ -222,6 +223,7 @@ function glyph(c){
   if(c.id==='letters') return '<span class="glyph">أ ب</span>';
   if(c.id==='english') return '<span class="glyph">ABC</span>';
   if(c.id==='new') return '<span class="glyph">+</span>';
+  if(c.id==='adab') return '<span class="glyph">أدب</span>';
   return SVG[c.id]||'';
 }
 
@@ -314,6 +316,7 @@ function ytSetup(){
 function ytPause(){ try{ if(ytP&&ytP.pauseVideo) ytP.pauseVideo(); }catch(e){} }
 function renderPlayer(){
   var it=view.item;
+  if(it&&it.id){ ST.vid[it.id]=ST.vid[it.id]||{s:0,o:0}; ST.vid[it.id].o++; save(); }
   endedShown=false; playing=!!view.item.yt?false:true;
   var src=it.src;
   if(!it.sample && !it.file){ src=''; }
@@ -434,6 +437,18 @@ function renderParent(){
   if(extraSec>0) html+='<div class="hint" style="padding:8px 0 0;text-align:start">اتزادت '+ar(Math.round(extraSec/60))+' دقيقة للجلسة دي — كل ضغطة ٥ دقايق.</div>';
   html+='</div>';
 
+  html+='<div class="card"><h3>إيه اللي بتتفرج عليه</h3>';
+  var vs=[];
+  for(var vk in ST.vid){ var vi=itemById(vk); if(vi&&ST.vid[vk]) vs.push({t:vi.title,s:ST.vid[vk].s||0,o:ST.vid[vk].o||0}); }
+  vs.sort(function(a,b){ return b.s-a.s; });
+  var top=vs.filter(function(x){ return x.s>0; });
+  if(!top.length){ html+='<div class="hint" style="padding:4px 0;text-align:start">لسه مفيش بيانات. أول ما تتفرج على فيديو هتلاقي الأرقام هنا.</div>'; }
+  else {
+    top.slice(0,5).forEach(function(x){ html+='<div class="row"><span class="k">'+esc(x.t)+'</span><span class="v">'+(x.s<60?(ar(Math.round(x.s))+' ث'):(mins(x.s)+' د'))+'</span></div>'; });
+    var sk=vs.filter(function(x){ return x.o>=2 && (x.s/Math.max(1,x.o))<12; }).slice(0,3);
+    if(sk.length) html+='<div class="hint" style="padding:6px 0 0;text-align:start">بتتخطاها: '+sk.map(function(x){ return esc(x.t); }).join('، ')+'</div>';
+  }
+  html+='</div>';
   html+='<div class="card" id="libcard"><h3>المكتبة</h3>'
     +'<div class="row"><span class="k">فيديوهات من موبايلك</span><span class="v">'+ar(MINE.length)+'</span></div>'
     +'<div class="row"><span class="k">مساحة التخزين</span><span class="v" id="stg">…</span></div>'
@@ -582,6 +597,7 @@ function startTick(){
     if(!v && !playing) return;
     var k=dayKey();
     ST.watch[k]=(ST.watch[k]||0)+1;
+    if(view.item&&view.item.id){ ST.vid[view.item.id]=ST.vid[view.item.id]||{s:0,o:0}; ST.vid[view.item.id].s++; }
     sessionSpent++;
     if(sessionSpent%5===0) save();
     if(ST.settings.sessionMin*60+extraSec<=sessionSpent){ goRest(); }
