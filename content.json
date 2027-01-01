@@ -1,6 +1,6 @@
 {
- "version": 6,
- "updated": "2026-12-31",
+ "version": 7,
+ "updated": "2027-01-01",
  "note": "categories = الأقسام. items = فيديوهات عيّنة من إنتاجنا + فيديوهات مرخّصة (file) + فيديوهات يوتيوب مضمّنة (yt). فيديوهات رحيم بتتخزن على الموبايل من شاشة الأب.",
  "categories": [
   {
@@ -58,6 +58,13 @@
    "emoji": "🕌",
    "bg": "#E0F2F1",
    "fg": "#1F6F68"
+  },
+  {
+   "id": "adab",
+   "name": "آداب وسلوك",
+   "emoji": "🤝",
+   "bg": "#EEF3E7",
+   "fg": "#4A6B2F"
   },
   {
    "id": "quran",
@@ -142,8 +149,7 @@
    "dur": 404,
    "poster": "https://i.ytimg.com/vi/gr3XKopIsVA/hqdefault.jpg",
    "yt": "gr3XKopIsVA",
-   "batch": 2,
-   "fresh": true
+   "batch": 2
   },
   {
    "id": "yt-yHYI7apORwY",
@@ -152,8 +158,7 @@
    "dur": 175,
    "poster": "https://i.ytimg.com/vi/yHYI7apORwY/hqdefault.jpg",
    "yt": "yHYI7apORwY",
-   "batch": 2,
-   "fresh": true
+   "batch": 2
   },
   {
    "id": "yt-2Au1BxQLPVE",
@@ -162,8 +167,7 @@
    "dur": 270,
    "poster": "https://i.ytimg.com/vi/2Au1BxQLPVE/hqdefault.jpg",
    "yt": "2Au1BxQLPVE",
-   "batch": 2,
-   "fresh": true
+   "batch": 2
   },
   {
    "id": "yt-5yO433hdR2M",
@@ -172,8 +176,7 @@
    "dur": 269,
    "poster": "https://i.ytimg.com/vi/5yO433hdR2M/hqdefault.jpg",
    "yt": "5yO433hdR2M",
-   "batch": 2,
-   "fresh": true
+   "batch": 2
   },
   {
    "id": "yt-dayOskI9aZ0",
@@ -182,8 +185,7 @@
    "dur": 218,
    "poster": "https://i.ytimg.com/vi/dayOskI9aZ0/hqdefault.jpg",
    "yt": "dayOskI9aZ0",
-   "batch": 2,
-   "fresh": true
+   "batch": 2
   },
   {
    "id": "yt-73heUrZWICQ",
@@ -192,8 +194,7 @@
    "dur": 114,
    "poster": "https://i.ytimg.com/vi/73heUrZWICQ/hqdefault.jpg",
    "yt": "73heUrZWICQ",
-   "batch": 2,
-   "fresh": true
+   "batch": 2
   },
   {
    "id": "yt-zjGF6Y7S_gc",
@@ -202,8 +203,7 @@
    "dur": 147,
    "poster": "https://i.ytimg.com/vi/zjGF6Y7S_gc/hqdefault.jpg",
    "yt": "zjGF6Y7S_gc",
-   "batch": 2,
-   "fresh": true
+   "batch": 2
   },
   {
    "id": "yt-pjXP6i3MEhw",
@@ -212,8 +212,7 @@
    "dur": 196,
    "poster": "https://i.ytimg.com/vi/pjXP6i3MEhw/hqdefault.jpg",
    "yt": "pjXP6i3MEhw",
-   "batch": 2,
-   "fresh": true
+   "batch": 2
   },
   {
    "id": "yt-VBjlmwF99OI",
@@ -222,8 +221,7 @@
    "dur": 115,
    "poster": "https://i.ytimg.com/vi/VBjlmwF99OI/hqdefault.jpg",
    "yt": "VBjlmwF99OI",
-   "batch": 2,
-   "fresh": true
+   "batch": 2
   },
   {
    "id": "yt-vi_cyyk3Dog",
@@ -232,8 +230,7 @@
    "dur": 170,
    "poster": "https://i.ytimg.com/vi/vi_cyyk3Dog/hqdefault.jpg",
    "yt": "vi_cyyk3Dog",
-   "batch": 2,
-   "fresh": true
+   "batch": 2
   },
   {
    "id": "yt-vD98OvvDNEs",
@@ -242,8 +239,7 @@
    "dur": 184,
    "poster": "https://i.ytimg.com/vi/vD98OvvDNEs/hqdefault.jpg",
    "yt": "vD98OvvDNEs",
-   "batch": 2,
-   "fresh": true
+   "batch": 2
   },
   {
    "id": "yt-kDdg2M1_EuE",
@@ -252,8 +248,7 @@
    "dur": 124,
    "poster": "https://i.ytimg.com/vi/kDdg2M1_EuE/hqdefault.jpg",
    "yt": "kDdg2M1_EuE",
-   "batch": 2,
-   "fresh": true
+   "batch": 2
   },
   {
    "id": "yt-ccEpTTZW34g",
@@ -262,8 +257,7 @@
    "dur": 120,
    "poster": "https://i.ytimg.com/vi/ccEpTTZW34g/hqdefault.jpg",
    "yt": "ccEpTTZW34g",
-   "batch": 2,
-   "fresh": true
+   "batch": 2
   },
   {
    "id": "yt--62RtR-TNQw",
@@ -272,8 +266,7 @@
    "dur": 120,
    "poster": "https://i.ytimg.com/vi/-62RtR-TNQw/hqdefault.jpg",
    "yt": "-62RtR-TNQw",
-   "batch": 2,
-   "fresh": true
+   "batch": 2
   },
   {
    "id": "yt-O1A2aS6VFsw",
@@ -282,8 +275,7 @@
    "dur": 156,
    "poster": "https://i.ytimg.com/vi/O1A2aS6VFsw/hqdefault.jpg",
    "yt": "O1A2aS6VFsw",
-   "batch": 2,
-   "fresh": true
+   "batch": 2
   },
   {
    "id": "yt-rJIsyMuk5rU",
@@ -292,8 +284,7 @@
    "dur": 196,
    "poster": "https://i.ytimg.com/vi/rJIsyMuk5rU/hqdefault.jpg",
    "yt": "rJIsyMuk5rU",
-   "batch": 2,
-   "fresh": true
+   "batch": 2
   },
   {
    "id": "yt-iHH9graIJAo",
@@ -302,8 +293,7 @@
    "dur": 265,
    "poster": "https://i.ytimg.com/vi/iHH9graIJAo/hqdefault.jpg",
    "yt": "iHH9graIJAo",
-   "batch": 2,
-   "fresh": true
+   "batch": 2
   },
   {
    "id": "yt-UHVcRjfufic",
@@ -312,8 +302,7 @@
    "dur": 748,
    "poster": "https://i.ytimg.com/vi/UHVcRjfufic/hqdefault.jpg",
    "yt": "UHVcRjfufic",
-   "batch": 2,
-   "fresh": true
+   "batch": 2
   },
   {
    "id": "yt-WkaQfFrXzMA",
@@ -322,8 +311,7 @@
    "dur": 301,
    "poster": "https://i.ytimg.com/vi/WkaQfFrXzMA/hqdefault.jpg",
    "yt": "WkaQfFrXzMA",
-   "batch": 2,
-   "fresh": true
+   "batch": 2
   },
   {
    "id": "yt-tPnB3C6onNE",
@@ -332,8 +320,7 @@
    "dur": 146,
    "poster": "https://i.ytimg.com/vi/tPnB3C6onNE/hqdefault.jpg",
    "yt": "tPnB3C6onNE",
-   "batch": 2,
-   "fresh": true
+   "batch": 2
   },
   {
    "id": "lib-puppy-black",
@@ -568,6 +555,106 @@
     "lu": "https://creativecommons.org/licenses/by-sa/3.0",
     "u": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%96%D0%BB%D0%B8%D0%B9_%D0%9D%D0%B8%D0%B6%D0%BD%D1%96%D0%B9.webm"
    }
+  },
+  {
+   "id": "yt-OcNaG6V18CA",
+   "cat": "letters",
+   "title": "أنشودة الحروف المبسطة — تعلم مع زكريا",
+   "dur": 161,
+   "poster": "https://i.ytimg.com/vi/OcNaG6V18CA/hqdefault.jpg",
+   "yt": "OcNaG6V18CA",
+   "batch": 3,
+   "fresh": true
+  },
+  {
+   "id": "yt-2xgyEC9WCA4",
+   "cat": "numbers",
+   "title": "الأرقام من ١ إلى ٢٠ — تعلم مع زكريا",
+   "dur": 245,
+   "poster": "https://i.ytimg.com/vi/2xgyEC9WCA4/hqdefault.jpg",
+   "yt": "2xgyEC9WCA4",
+   "batch": 3,
+   "fresh": true
+  },
+  {
+   "id": "yt-RXs_lCpaACg",
+   "cat": "colors",
+   "title": "الأشكال بالعربي — تعلم مع زكريا",
+   "dur": 107,
+   "poster": "https://i.ytimg.com/vi/RXs_lCpaACg/hqdefault.jpg",
+   "yt": "RXs_lCpaACg",
+   "batch": 3,
+   "fresh": true
+  },
+  {
+   "id": "yt-fJ24KWGZAQo",
+   "cat": "english",
+   "title": "الأشكال بالإنجليزية — تعلم مع زكريا",
+   "dur": 149,
+   "poster": "https://i.ytimg.com/vi/fJ24KWGZAQo/hqdefault.jpg",
+   "yt": "fJ24KWGZAQo",
+   "batch": 3,
+   "fresh": true
+  },
+  {
+   "id": "yt-yCjJyiqpAuU",
+   "cat": "calm",
+   "title": "Twinkle Twinkle Little Star — Super Simple",
+   "dur": 154,
+   "poster": "https://i.ytimg.com/vi/yCjJyiqpAuU/hqdefault.jpg",
+   "yt": "yCjJyiqpAuU",
+   "batch": 3,
+   "fresh": true
+  },
+  {
+   "id": "yt-dkiStTP7nEU",
+   "cat": "adab",
+   "title": "كلماتي السحرية: شكراً وآسف — قناة كرزة",
+   "dur": 169,
+   "poster": "https://i.ytimg.com/vi/dkiStTP7nEU/hqdefault.jpg",
+   "yt": "dkiStTP7nEU",
+   "batch": 3,
+   "fresh": true
+  },
+  {
+   "id": "yt-iEMAaVN4kuE",
+   "cat": "adab",
+   "title": "نظافة اليدين: نغسل اليدين — قناة كرزة",
+   "dur": 127,
+   "poster": "https://i.ytimg.com/vi/iEMAaVN4kuE/hqdefault.jpg",
+   "yt": "iEMAaVN4kuE",
+   "batch": 3,
+   "fresh": true
+  },
+  {
+   "id": "yt-tNAmFXZZjwY",
+   "cat": "adab",
+   "title": "أنشودة عائلتي — تعلم مع زكريا",
+   "dur": 239,
+   "poster": "https://i.ytimg.com/vi/tNAmFXZZjwY/hqdefault.jpg",
+   "yt": "tNAmFXZZjwY",
+   "batch": 3,
+   "fresh": true
+  },
+  {
+   "id": "yt-iYQ-ZVL-dx8",
+   "cat": "islamic",
+   "title": "أغنية الوضوء — قناة هدهد",
+   "dur": 117,
+   "poster": "https://i.ytimg.com/vi/iYQ-ZVL-dx8/hqdefault.jpg",
+   "yt": "iYQ-ZVL-dx8",
+   "batch": 3,
+   "fresh": true
+  },
+  {
+   "id": "yt-7Cpyd0diIL4",
+   "cat": "islamic",
+   "title": "الوضوء بدون إيقاع — نون تون",
+   "dur": 110,
+   "poster": "https://i.ytimg.com/vi/7Cpyd0diIL4/hqdefault.jpg",
+   "yt": "7Cpyd0diIL4",
+   "batch": 3,
+   "fresh": true
   }
  ]
 }
